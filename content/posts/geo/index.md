@@ -1,7 +1,7 @@
 ---
 title: "GEO 完全指南：如何让 AI 主动推荐你的产品"
 date: 2026-10-12
-draft: false
+draft: true
 tags: ["GEO", "AI", "SEO", "增长"]
 ---
 

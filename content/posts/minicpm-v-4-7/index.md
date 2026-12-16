@@ -1,7 +1,7 @@
 ---
 title: "35B 的 MoE 怎么装进 3 GB 内存：拆解 MiniCPM-V 4.7 的“手机上无损跑”"
 date: 2026-10-16
-draft: false
+draft: true
 tags: ["MiniCPM", "面壁智能", "MoE", "端侧推理", "LLM"]
 ---
 

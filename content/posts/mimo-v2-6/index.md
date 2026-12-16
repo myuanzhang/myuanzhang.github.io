@@ -1,7 +1,7 @@
 ---
 title: "MiMo-V2.6 的进步从哪里来"
 date: 2026-09-24
-draft: false
+draft: true
 tags: ["MiMo", "小米", "强化学习", "Agent", "LLM"]
 ---
 
