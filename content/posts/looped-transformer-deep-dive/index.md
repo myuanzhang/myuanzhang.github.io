@@ -1,6 +1,7 @@
 ---
 title: "让 Transformer 循环执行，Looped Transformer 深度解析"
 date: 2026-12-16
+weight: -10
 draft: false
 tags: ["Looped Transformer", "Transformer", "模型架构", "LLM"]
 ---
