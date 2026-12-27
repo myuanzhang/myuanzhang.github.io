@@ -23,7 +23,8 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          # 与本地验证版本保持一致；当前 PaperMod 版本还使用了 Hugo 0.158 后移除的 Language 字段。
+          hugo-version: '0.152.2'
           extended: true
 
       - name: Build
