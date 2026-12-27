@@ -670,8 +670,7 @@ print(scaled_scores_2)
 沿最后一个维度执行 Softmax：
 
 \[
-\alpha_{2j}
-=
+\alpha_{2j} =
 \frac{\exp(\omega_{2j})}
 {\sum_{l=1}^{T}\exp(\omega_{2l})}
 \]
@@ -1579,8 +1578,7 @@ print(weights.shape)  # torch.Size([1, 2, 6, 6])
 多头注意力把一个 \(d_{\text{model}}\) 维表示拆成 \(h\) 个子空间。下面的公式先写非因果形式；如果使用因果掩码，在 Softmax 之前加入上一章的掩码 \(M\)，允许位置对应 0，未来位置对应 \(-\infty\)。
 
 \[
-\operatorname{head}_r
-=
+\operatorname{head}_r =
 \operatorname{softmax}
 \left(
 \frac{Q^{(r)}K^{(r)\top}}{\sqrt{d_h}}+M
@@ -1590,8 +1588,7 @@ print(weights.shape)  # torch.Size([1, 2, 6, 6])
 然后拼接所有头的输出，并通过 \(W_O\) 融合：
 
 \[
-\operatorname{MHA}(X)
-=
+\operatorname{MHA}(X) =
 \operatorname{Concat}
 (\operatorname{head}_1,\dots,\operatorname{head}_h)W_O
 \]
