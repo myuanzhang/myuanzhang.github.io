@@ -1,0 +1,33 @@
+{{- /* Head custom content area start */ -}}
+{{- if .Params.math }}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+<style>
+  .katex {
+    color: var(--content);
+    font-size: 1.05em;
+  }
+
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.2em 0;
+  }
+</style>
+<script defer src="{{ "katex/katex.min.js" | relURL }}"></script>
+<script defer src="{{ "katex/contrib/auto-render.min.js" | relURL }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"]
+    });
+  });
+</script>
+{{- end }}
+{{- /* Head custom content area end */ -}}
