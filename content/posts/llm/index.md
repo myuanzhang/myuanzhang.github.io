@@ -1,6 +1,6 @@
 ---
 title: "逐步理解并实现 Self-Attention"
-date: 2026-12-27
+date: 2025-10-23
 draft: false
 tags: ["Self-Attention", "Attention", "Transformer", "PyTorch", "深度学习"]
 description: "从 RNN 与 Bahdanau Attention 出发，逐步计算 Self-Attention、Q/K/V、缩放点积、Causal Mask 和多头注意力，并给出 PyTorch 实现。"
