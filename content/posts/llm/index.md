@@ -429,7 +429,7 @@ print(context_vector)
 
 ---
 
-## 带可训练权重的 Self-Attention
+## 带可训练权重的自注意力（Self-Attention）
 
 在第 2 章的简化版本中，我们直接使用输入向量计算注意力分数，经过 Softmax 归一化后，再对输入向量加权求和，得到每个位置的上下文向量。
 
@@ -941,7 +941,7 @@ Z=AV
 
 ---
 
-## Causal Attention
+## 因果注意力（Causal Attention）
 
 第 3 章的 Self-Attention 允许每个位置关注序列中的所有 Token，包括它后面的 Token。这适合理解或编码一个完整句子，但不适合直接用于自回归语言模型。
 
@@ -1206,7 +1206,7 @@ A=\operatorname{softmax}
 
 ---
 
-## Multi-Head Attention
+## 多头注意力（Multi-Head Attention）
 
 第 3 章实现的是单头注意力：\(W_Q,W_K,W_V\) 各产生一组 Query、Key、Value，最终得到一个 \(T\times T\) 的注意力权重矩阵。
 
