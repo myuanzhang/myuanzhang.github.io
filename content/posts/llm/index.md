@@ -507,9 +507,7 @@ Query、Key、Value 的命名借鉴了信息检索和数据库中的概念。Que
 
 \[ W_Q\in\mathbb{R}^{3\times2},\qquad W_K\in\mathbb{R}^{3\times2},\qquad W_V\in\mathbb{R}^{3\times3} \]
 
-Query 和 Key 的维度必须一致，因为后续需要通过点积计算注意力分数。Value 的维度则不必与它们相同。
-
-这里故意将 \(d_k\) 和 \(d_v\) 设为不同的值，以便区分用于计算注意力分数的向量维度与用于聚合内容的向量维度。在常见的 GPT 类模型中，Query、Key 和 Value 在每个注意力头中的维度通常相同。第 2 章提到的 GPT-2 Small 就属于这种情况：其 \(d_{\text{model}}=768\)，共 12 个头，每个头的维度为 \(768/12=64\)。
+Query 和 Key 的维度必须一致，因为后续需要通过点积计算注意力分数；Value 的维度在数学上不必与它们相同。本章特意将 \(d_k\) 和 \(d_v\) 设为不同的值，只是为了区分用于匹配和聚合的向量维度，属于便于手算的教学特例，并非典型的 LLM 配置。在实际大语言模型中，Query、Key 和 Value 在每个注意力头中的维度通常相同；第 2 章提到的 GPT-2 Small 就是如此，其 \(d_{\text{model}}=768\)、共 12 个头，每个头为 \(768/12=64\) 维。
 
 
 
@@ -1243,7 +1241,7 @@ The animal didn't cross the street because it was too tired.
 d_h=\frac{d_{\text{model}}}{h}
 \]
 
-本章采用常见配置，令每个头的 Query、Key、Value 维度都为 \(d_h\)。这不是注意力机制的普遍约束：第 3 章的例子就使用了 \(d_k=2\)、\(d_v=3\)，二者可以不同。
+在实际大语言模型中，每个头的 Query、Key、Value 通常采用相同维度 \(d_h\)（Query 与 Key 必须同维才能计算点积，Value 在数学上可以不同，但主流实现一般也取相同维度）。第 3 章的 \(d_k=2\)、\(d_v=3\) 是为手算刻意设置的特例，并不代表 LLM 的常见配置。
 
 原始 Transformer 使用 \(d_{\text{model}}=512\)、\(h=8\)，因此每个头的维度是 \(512/8=64\)。第 2 章提到的 GPT-2 Small 也采用类似配置：\(d_{\text{model}}=768\)、\(h=12\)，每个头同样是 \(768/12=64\) 维。本章为了便于手算，把模型缩小为 \(d_{\text{model}}=4\)、\(h=2\)。
 
