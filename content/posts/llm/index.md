@@ -51,7 +51,7 @@ RNN 的特点是按顺序逐步处理数据，天然契合语言的线性结构�
 
 ### 1.1 Bahdanau Attention，让 Decoder 按需获取输入信息
 
-针对 RNN Encoder-Decoder 架构中存在的信息瓶颈问题，2014 年，Dzmitry Bahdanau、Kyunghyun Cho 和Yoshua Bengio 在论文  [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) 中提出了一种Attention 机制，后来被称为 Bahdanau Attention，也叫加性注意力（Additive Attention）。
+针对 RNN Encoder-Decoder 架构中存在的信息瓶颈问题，2014 年，Dzmitry Bahdanau、Kyunghyun Cho 和 Yoshua Bengio 在论文 [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) 中提出了一种 Attention 机制，后来被称为 Bahdanau Attention，也叫加性注意力（Additive Attention）。
 
 Bahdanau Attention 的核心改变，在于重构了 Encoder 与 Decoder 之间的信息传递方式。Encoder 不再只输出最后一个隐藏状态，而是保留输入序列中每一个位置的隐藏状态。Decoder 在生成每个目标 Token 时，以自身当前的隐藏状态为基准，计算它与 Encoder 各个位置隐藏状态之间的关联程度，再根据这些关联程度对 Encoder 的隐藏状态进行加权汇总，得到当前解码步骤所需的 Context Vector。
 
@@ -76,7 +76,7 @@ Transformer 延续了 Encoder-Decoder 的整体框架，但革新了内部处理
 The animal didn't cross the street because it was too tired.
 ```
 
-要理解 `it` 指代什么，模型就不能只看这个词本身，还需要结合句子中的其他词，尤其是前面的 `animal`。借助 Self-Attention，`it` 所在的位置可以直接关注 `animal`所在的位置 ，并按照注意力权重提取相关信息，从而形成包含上下文语义的表示。
+要理解 `it` 指代什么，模型就不能只看这个词本身，还需要结合句子中的其他词，尤其是前面的 `animal`。借助 Self-Attention，`it` 所在的位置可以直接关注 `animal` 所在的位置，并按照注意力权重提取相关信息，从而形成包含上下文语义的表示。
 
 这种设计带来了两个关键变化。
 
@@ -429,7 +429,7 @@ print(context_vector)
 
 ---
 
-## 带可训练权重的Self-Attention
+## 带可训练权重的 Self-Attention
 
 在第 2 章的简化版本中，我们直接使用输入向量计算注意力分数，经过 Softmax 归一化后，再对输入向量加权求和，得到每个位置的上下文向量。
 
@@ -491,14 +491,7 @@ Query、Key、Value 的命名借鉴了信息检索和数据库中的概念。Que
 
 在 Self-Attention 中，Query、Key、Value 都由同一个输入序列生成。而在典型的 Cross-Attention 中，Query 来自一个序列，Key 和 Value 来自另一个序列。
 
-**先分清两类“权重”**
-
-在继续计算之前，有必要区分本章中两种容易混淆的权重：
-
-- **权重参数（Weight Parameters）**：指 \(W_Q\)、\(W_K\)、\(W_V\) 中的参数。它们是模型的一部分，在训练过程中由优化器更新。
-- **注意力权重（Attention Weights）**：指 \(\alpha_{ij}\)，表示第 \(i\) 个位置在汇总信息时分配给第 \(j\) 个位置的权重。它由当前输入经过 Query、Key 匹配和 Softmax 计算得到。
-
-两者的区别在于，前者是模型通过训练学到并保存的参数，后者是模型处理当前输入时计算出的结果。即使投影矩阵保持不变，输入序列发生变化，注意力权重也可能随之变化。
+在继续计算之前，先区分两类容易混淆的“权重”：\(W_Q,W_K,W_V\) 是由优化器更新的权重参数，而 \(\alpha_{ij}\) 是当前输入经过 Query、Key 匹配和 Softmax 得到的注意力权重；即使投影矩阵保持不变，输入序列发生变化，注意力权重也可能随之变化。两者的系统对比见本章第 5 节。
 
 ### 2. 为第二个 Token 准备 Query、Key、Value
 
@@ -520,7 +513,7 @@ Query 和 Key 的维度必须一致，因为后续需要通过点积计算注意
 
 
 
-我们手动设定以下矩阵数值，方便逐步复算；第 4 章和第 5 章也会沿用这些数值：
+我们手动设定以下矩阵数值，方便逐步复算。第 4 章会直接沿用这些矩阵和分数；第 5 章为演示多头会重新设定维度，其中第 0 个头的 Query、Key 与本章相同：
 
 ```python
 W_q = torch.tensor([
@@ -856,6 +849,8 @@ print("更新后的 W_Q 第一行:", W_q.detach()[0])
 更新后的 W_Q 第一行: tensor([1.0072, 0.0127])
 ```
 
+损失只下降了约 0.001，并不代表训练没有作用：目标就是 `inputs` 本身，而初始注意力已经能对相近向量做加权还原，加上 `lr=0.05` 较小，参数变化自然有限。这里的重点是观察梯度如何更新 \(W_Q,W_K,W_V\)，而不是追求明显的损失收敛。
+
 训练过程可以拆成四步：
 
 1. 前向传播：由 \(W_Q,W_K,W_V\) 计算 \(Q,K,V\)，再计算 \(A\) 和 \(Z\)；
@@ -954,7 +949,7 @@ Z=AV
 
 这种限制称为 **Causal Mask（因果掩码）**，加入掩码后的注意力称为 **Causal Attention（因果注意力）**。
 
-**运行前提：**本章沿用 03 章手动设定 \(W_Q,W_K,W_V\) 后、训练循环之前计算的 `scores`。如果重新训练过投影矩阵，需要用更新后的参数重新计算分数。
+**运行前提：**本章沿用第 3 章手动设定 \(W_Q,W_K,W_V\) 后、训练循环之前计算的 `scores`。如果重新训练过投影矩阵，需要用更新后的参数重新计算分数。
 
 ### 1. 为什么不能访问未来 Token
 
@@ -1248,7 +1243,7 @@ The animal didn't cross the street because it was too tired.
 d_h=\frac{d_{\text{model}}}{h}
 \]
 
-本章采用常见配置，令每个头的 Query、Key、Value 维度都为 \(d_h\)。这不是注意力机制的普遍约束：03 章的例子就使用了 \(d_k=2\)、\(d_v=3\)，二者可以不同。
+本章采用常见配置，令每个头的 Query、Key、Value 维度都为 \(d_h\)。这不是注意力机制的普遍约束：第 3 章的例子就使用了 \(d_k=2\)、\(d_v=3\)，二者可以不同。
 
 原始 Transformer 使用 \(d_{\text{model}}=512\)、\(h=8\)，因此每个头的维度是 \(512/8=64\)。
 
@@ -1289,7 +1284,7 @@ Q,K,V:(T,4)\rightarrow(T,h,d_h)
 
 ### 3. 用两个头完成一次计算
 
-下面沿用第 2 章的 6 个 Token。为了让两个头的结果有明显区别，手动设置投影矩阵：
+下面沿用第 2 章的 6 个 Token。本章会重新设定投影矩阵的形状（\(3\times4\)），与第 3 章的 \(3\times2\)、\(3\times3\) 不同，仅第 0 个头的 Query、Key 沿用第 3 章的数值。为了让两个头的结果有明显区别，手动设置投影矩阵：
 
 ```python
 T = inputs.shape[0]
@@ -1555,7 +1550,7 @@ print(weights.shape)  # torch.Size([1, 2, 6, 6])
 
 ### 8. 本章小结
 
-多头注意力把一个 \(d_{\text{model}}\) 维表示拆成 \(h\) 个子空间。下面的公式先写非因果形式；如果使用因果掩码，在 Softmax 之前加入上一章的掩码 \(M\)，允许位置对应 0，未来位置对应 \(-\infty\)。
+多头注意力把一个 \(d_{\text{model}}\) 维表示拆成 \(h\) 个子空间。下面先给出非因果的通用形式；本章的手动示例和完整实现都使用了因果掩码，即在 Softmax 之前加入第 4 章的掩码 \(M\)，允许位置对应 0，未来位置对应 \(-\infty\)。
 
 \[
 \operatorname{head}_r =
